@@ -12,10 +12,6 @@ void printElement(const T &element) {
     std::cout << element << " ";
 }
 
-void doubleValue(int &n) {
-    n *= 2;
-}
-
 int main() {
     std::cout << "=== Testing with int array ===" << std::endl;
     int intArray[] = {1, 2, 3, 4, 5};
@@ -30,11 +26,6 @@ int main() {
     iter(intArray, length, printElement<int>);
     std::cout << std::endl;
 
-    std::cout << "After doubling: ";
-    iter(intArray, length, doubleValue);
-    iter(intArray, length, printElement<int>);
-    std::cout << std::endl;
-
     std::cout << "\n=== Testing with string array ===" << std::endl;
     std::string strArray[] = {"hello", "world", "cpp", "template"};
     int strLength = 4;
@@ -43,11 +34,11 @@ int main() {
     iter(strArray, strLength, printElement<std::string>);
     std::cout << std::endl;
 
-    std::cout << "\n=== Testing with const array ===" << std::endl;
+    std::cout << "\n=== const array ===" << std::endl;
     const int constArray[] = {10, 20, 30};
     int constLength = 3;
 
-    std::cout << "Const array (read-only): ";
+    std::cout << "Const array: ";
     iter(constArray, constLength, printElement<int>);
     std::cout << std::endl;
 
